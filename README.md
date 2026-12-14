@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Obrii Studio
 
-## Getting Started
+Website for **Obrii Studio**, a digital content agency (video production, social media content and account management). The site's job is lead generation: show the studio's work and turn visitors into project requests.
 
-First, run the development server:
+## Features
+
+- **Landing:** hero, services, selected projects, how we work, pricing, call to action.
+- **Portfolio:** grid of all projects with filtering by content type; video embeds from Vimeo and YouTube.
+- **Contact form:** project type, budget range, timeline and details (UI done; email delivery is the next feature).
+- **Content in a headless CMS:** every landing section, project, service, price and SEO field is edited in Sanity Studio, not in code.
+- **EN / FR** with `next-intl`, including localized CMS content.
+
+## Stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| CMS | Sanity (schemas, Studio, image pipeline), next-sanity |
+| UI | Tailwind CSS 4, Radix UI, class-variance-authority |
+| i18n | next-intl |
+
+## How it's built
+
+- Sanity schemas for services, pricing, process, projects, settings and SEO; a seed script moved the original JSON copy into the cloud dataset.
+- Landing sections read their content from Sanity and stay statically rendered.
+- Work is planned feature by feature in [`context/features/`](./context/features), each merged from its own branch.
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+# .env.local: NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET, SANITY_API_READ_TOKEN
+npm run dev            # http://localhost:3000
+npm run seed:sanity    # fill a Sanity dataset with the starter content
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Dmytro Bondar](https://github.com/DagassaCoop) · Frontend / Fullstack Developer · Toronto
